@@ -6,7 +6,7 @@ export interface CockpitView {
   myMrs: PullRequest[];
   pendingReview: PullRequest[];
   myTickets: Ticket[];
-  brokenPipelines: PullRequest[];
+  pipelines: PullRequest[];
 }
 
 async function get<T>(path: string): Promise<T> {

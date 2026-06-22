@@ -7,12 +7,12 @@ export interface CockpitView {
   myMrs: PullRequest[];
   pendingReview: PullRequest[];
   myTickets: Ticket[];
-  brokenPipelines: PullRequest[];
+  pipelines: PullRequest[];
 }
 
 @Injectable()
 export class DailyService {
-  private readonly myUsername = process.env["GITLAB_USERNAME"] ?? "";
+  private readonly myUsername = process.env["GIT_USERNAME"] ?? "";
 
   constructor(
     private readonly mrStore: MrStore,
@@ -30,8 +30,8 @@ export class DailyService {
       myMrs: allMrs.filter((mr) => isMine(mr)),
       pendingReview: allMrs.filter((mr) => !isMine(mr)),
       myTickets,
-      brokenPipelines: allMrs.filter(
-        (mr) => isMine(mr) && mr.pipeline_status === "failed",
+      pipelines: allMrs.filter(
+        (mr) => isMine(mr) && mr.pipeline_status !== null,
       ),
     };
   }
