@@ -1,22 +1,18 @@
 {
-  "name": "@cockpit/daemon",
+  "name": "@cockpit/launcher",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "build": "tsc --project tsconfig.json",
-    "dev": "tsx watch src/main.ts",
+    "dev": "ts-node src/main.ts",
+    "start": "node dist/main.js",
     "typecheck": "tsc --noEmit",
     "clean": "rm -rf dist"
   },
-  "dependencies": {
-    "@cockpit/shared": "workspace:*",
-    "ws": "^8.18.2",
-    "zod": "^3.25.47"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@types/ws": "^8.5.14",
     "@types/node": "^22.15.29",
-    "tsx": "^4.19.4",
+    "ts-node": "^10.9.2",
     "typescript": "^5.8.3"
   }
 }
